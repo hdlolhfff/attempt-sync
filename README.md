@@ -1,18 +1,12 @@
 # Attempt Sync
 
-A Geode companion mod that syncs **Attempt Playback 1.6.0-beta.1** saved ghosts across **iOS/iPadOS, macOS (Intel and Apple Silicon), and Windows (64-bit)** using the built-in **hdlolhfff/gd-attempts** repository. Targets Geometry Dash 2.2091 and Geode 6.0.0.
-
-Download the 2.2091 package from [Actions](https://github.com/hdlolhfff/attempt-sync/actions?query=branch%3Acodex%2Fgd-2.2091). In-game testing is still needed.
-
-**iOS update:** v1.0.0 shipped an unsigned iOS library and fails with “missing code signature”. Install v1.0.1, which signs the iOS library and verifies the signature in the final package.
+A Geode companion mod that syncs Attempt Playback saved ghosts across **iOS/iPadOS, macOS (Intel and Apple Silicon), and Windows (64-bit)** using the built-in **hdlolhfff/gd-attempts** repository. Targets Geometry Dash 2.2091 and Geode 6.
 
 ## Build and install
 
-1. Open this repository's **Actions → Build Attempt Sync**. Open the latest successful run and download **Attempt-Sync-All-Platforms**. Unzip it to get the `.geode` mod.
+1. Download `local.attempt_sync.geode` from [Attempt Sync v1.5.0](https://github.com/hdlolhfff/attempt-sync/releases/tag/v1.5.0). The same package contains all three platform builds.
 2. Import the `.geode` through your Geode launcher's file-import flow, or put it in your installation's `geode/mods` directory and restart. On iPad/iPhone, use an existing Geode-compatible GD launcher that supports importing local mods. This package is a mod, not an IPA or an App Store app.
-3. Install and enable [Attempt Playback 1.6.0-beta.1](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.1) on every device. Attempt Sync checks the version before accessing its files and also accepts 1.6.0 without a prerelease tag.
-
-If an Actions run is still building or fails, there is no validated installable package yet. Check the run before downloading. Source-only ZIP files are not installable mods.
+3. Install and enable [Attempt Playback 1.6.0-beta.11](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.11) on every device. It requires Geode 6.1.0 or later in the 6.x series. Attempt Sync also accepts 1.6.0-beta.1 through 1.6.0-beta.10 and stable 1.6.0.
 
 ## SideStore / JIT-less loading
 
@@ -111,7 +105,7 @@ g++ -std=c++23 -Wall -Wextra -Werror -O2 tests/apx_test.cpp -o apx-test
 
 GitHub Actions builds the native mod for all requested platforms and combines them into one `.geode`. To build locally, install the Geode CLI and SDK, set `GEODE_SDK`, and run `geode build` using a host/toolchain for the intended platform.
 
-Format reference: https://github.com/manshoety/AttemptPlaybackMod/tree/v1.6.0-beta.1. This is an independent companion, not an official Attempt Playback release.
+Attempt Playback documents its recording format in [apx_format.hpp](https://github.com/manshoety/AttemptPlaybackMod/blob/v1.6.0-beta.11/src/core/apx_format.hpp).
 
 Version 1.4.1 raises the per-level limit from 20 MiB to 64 MiB and skips an oversized level with a clear report instead of aborting the whole batch, so one huge history cannot block every other level. Batch memory limits rise to 256 MiB. GitHub permission and export errors now end with proper punctuation, and skipped levels are reported in the completion notification.
 
