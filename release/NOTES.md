@@ -1,7 +1,7 @@
-Attempt Sync 1.5.0 targets Geometry Dash 2.2091. The same `local.attempt_sync.geode` download includes Windows x64, macOS Intel and Apple Silicon, and iOS/iPadOS arm64.
+Attempt Sync 1.5.1 targets Geometry Dash 2.2091. The same `local.attempt_sync.geode` download includes Windows x64, macOS Intel and Apple Silicon, and iOS/iPadOS arm64.
 
-- Install Geode 6.1.0 or later in the 6.x series and [Attempt Playback 1.6.0-beta.11](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.11). Attempt Sync also accepts Attempt Playback 1.6.0-beta.1 through beta.10 and stable 1.6.0.
-- Recordings over 64 MiB now upload in parts, up to 256 MiB per level. Update every device that needs to download these recordings.
+- Install Geode 6.1.0 or later in the 6.x series and [Attempt Playback 1.6.0-beta.12](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.12).
+- Removed the beta 11 cutoff. Earlier supported betas still work, and future compatible Playback versions can sync without another version bump. Unsupported recording formats still fail validation.
 - On Windows and Mac, place the package in `geode/mods` and restart the game.
 - On iPhone and iPad, close GD and import the package from Files through the Geode Launcher. For SideStore/JIT-less, keep the exact filename and tap **Settings → Force Resign** in the launcher before starting the game.
 

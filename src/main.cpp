@@ -171,7 +171,7 @@ WebRequest request(Config const& c,bool raw=false) {
     if(!c.token.empty()) req.header("Authorization","Bearer "+c.token);
     req.header("Accept",raw?"application/vnd.github.raw+json":"application/vnd.github+json")
        .header("X-GitHub-Api-Version","2022-11-28")
-       .header("User-Agent","AttemptSync/1.5.0")
+       .header("User-Agent","AttemptSync/1.5.1")
        .timeout(asp::Duration::fromSecs(45));
     return req;
 }
@@ -594,13 +594,8 @@ void start() {
         c.token=mod->getSettingValue<std::string>("github-token");
         aps::require(!c.owner || !c.token.empty(),"To upload your attempts, add your GitHub token with Contents read/write access to gd-attempts in settings.");
         auto playback=Loader::get()->getLoadedMod("manshoety.attemptplayback");
-        aps::require(playback!=nullptr,"Enable Attempt Playback 1.6.0-beta.11 first.");
-        constexpr auto firstBeta=VersionInfo(1,6,0,VersionTag(VersionTag::Beta,1));
-        constexpr auto lastBeta=VersionInfo(1,6,0,VersionTag(VersionTag::Beta,11));
-        constexpr auto stable=VersionInfo(1,6,0);
-        auto version=playback->getVersion();
-        aps::require((version>=firstBeta && version<=lastBeta) || version==stable,
-            "Use Attempt Playback 1.6.0-beta.1 through 1.6.0-beta.11, or 1.6.0, to sync recordings.");
+        // Geode enforces the minimum Playback version declared in mod.json.
+        aps::require(playback!=nullptr,"Enable Attempt Playback 1.6.0-beta.1 or later first.");
         c.dir=(playback->getSaveDir()/"attempts").toStdPath().unwrap();
         c.cache=(mod->getSaveDir()/"sync-cache.txt").toStdPath().unwrap();
         running=true; status="Syncing with GitHub. You can keep playing; downloads apply at the main menu.";

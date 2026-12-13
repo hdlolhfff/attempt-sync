@@ -4,9 +4,9 @@ A Geode companion mod that syncs Attempt Playback saved ghosts across **iOS/iPad
 
 ## Build and install
 
-1. Download `local.attempt_sync.geode` from [Attempt Sync v1.5.0](https://github.com/hdlolhfff/attempt-sync/releases/tag/v1.5.0). The same package contains all three platform builds.
+1. Download `local.attempt_sync.geode` from [Attempt Sync v1.5.1](https://github.com/hdlolhfff/attempt-sync/releases/tag/v1.5.1). The same package contains all three platform builds.
 2. Import the `.geode` through your Geode launcher's file-import flow, or put it in your installation's `geode/mods` directory and restart. On iPad/iPhone, use an existing Geode-compatible GD launcher that supports importing local mods. This package is a mod, not an IPA or an App Store app.
-3. Install and enable [Attempt Playback 1.6.0-beta.11](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.11) on every device. It requires Geode 6.1.0 or later in the 6.x series. Attempt Sync also accepts 1.6.0-beta.1 through 1.6.0-beta.10 and stable 1.6.0.
+3. Install and enable [Attempt Playback 1.6.0-beta.12](https://github.com/manshoety/AttemptPlaybackMod/releases/tag/v1.6.0-beta.12) on every device. It requires Geode 6.1.0 or later in the 6.x series. Attempt Sync accepts Playback from 1.6.0-beta.1 onward. Later builds can sync as long as Geode can load both mods and the recording format remains compatible.
 
 ## SideStore / JIT-less loading
 
@@ -105,7 +105,7 @@ g++ -std=c++23 -Wall -Wextra -Werror -O2 tests/apx_test.cpp -o apx-test
 
 GitHub Actions builds the native mod for all requested platforms and combines them into one `.geode`. To build locally, install the Geode CLI and SDK, set `GEODE_SDK`, and run `geode build` using a host/toolchain for the intended platform.
 
-Attempt Playback documents its recording format in [apx_format.hpp](https://github.com/manshoety/AttemptPlaybackMod/blob/v1.6.0-beta.11/src/core/apx_format.hpp).
+Attempt Playback documents its recording format in [apx_format.hpp](https://github.com/manshoety/AttemptPlaybackMod/blob/v1.6.0-beta.12/src/core/apx_format.hpp).
 
 Version 1.4.1 raises the per-level limit from 20 MiB to 64 MiB and skips an oversized level with a clear report instead of aborting the whole batch, so one huge history cannot block every other level. Batch memory limits rise to 256 MiB. GitHub permission and export errors now end with proper punctuation, and skipped levels are reported in the completion notification.
 
